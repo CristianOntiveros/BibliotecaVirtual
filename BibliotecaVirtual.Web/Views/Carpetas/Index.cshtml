@@ -1,0 +1,129 @@
+@model IEnumerable<BibliotecaVirtual.Web.Models.Entities.Carpeta>
+
+@{
+    ViewData["Title"] = ViewBag.NombreCarpeta;
+}
+
+<div class="container mt-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index" asp-route-id="">Biblioteca</a></li>
+            @if (ViewBag.CarpetaActualId != null)
+            {
+                <li class="breadcrumb-item active">@ViewBag.NombreCarpeta</li>
+            }
+        </ol>
+    </nav>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>@ViewData["Title"]</h3>
+        <div>
+                <a asp-action="Crear" asp-route-padreId="@ViewBag.CarpetaActualId" class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-folder-plus"></i> Crear Subcarpeta
+                </a>
+                <a asp-controller="Archivos" asp-action="Subir" asp-route-carpetaId="@ViewBag.CarpetaActualId" class="btn btn-primary btn-sm">
+                    <i class="bi bi-file-earmark-plus"></i> Subir Archivo
+                </a>
+        </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-4 g-4">
+        @foreach (var carpeta in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm text-center">
+                    <div class="card-body">
+                        <i class="bi bi-folder-fill text-warning" style="font-size: 3rem;"></i>
+                        <h5 class="card-title mt-2">@carpeta.Nombre</h5>
+                        <a asp-action="Index" asp-route-id="@carpeta.Id" class="stretched-link"></a>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @{
+        var archivos = ViewBag.Archivos as IEnumerable<BibliotecaVirtual.Web.Models.Entities.Archivo>;
+        bool tieneArchivos = archivos != null && archivos.Any();
+        bool tieneCarpetas = Model != null && Model.Any();
+        }
+
+        @if (tieneArchivos)
+        {
+            <hr />
+            <h4 class="mb-3"><i class="bi bi-files"></i> Archivos</h4>
+            <div class="card shadow-sm">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        @if (ViewBag.CarpetaActualId != null)
+                        {
+                            <hr />
+                            <h4>Archivos</h4>
+                            <div class="card shadow-sm">
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle mb-0">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Nombre</th>
+                                                <th>Tipo</th>
+                                                <th>Descripción</th>
+                                                <th>Fecha</th>
+                                                <th>Acciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var archivo in (ViewBag.Archivos as IEnumerable<BibliotecaVirtual.Web.Models.Entities.Archivo>) ?? Enumerable.Empty<BibliotecaVirtual.Web.Models.Entities.Archivo>())
+                                            {
+                                                <tr>
+                                                    <td>
+                                                        @if (archivo.Tipo == BibliotecaVirtual.Web.Models.Enums.TipoArchivo.Video)
+                                                        { <i class="bi bi-play-btn-fill text-danger me-2"></i> }
+                                                        else if (archivo.Tipo == BibliotecaVirtual.Web.Models.Enums.TipoArchivo.Audio)
+                                                        { <i class="bi bi-mic-fill text-success me-2"></i> }
+                                                        else
+                                                        { <i class="bi bi-file-earmark-text-fill text-primary me-2"></i> }
+                                                        @archivo.Nombre
+                                                    </td>
+                                                    <td><span class="badge border text-dark">@archivo.Extension</span></td>
+                                                    <td class="text-muted small">@archivo.Descripcion</td>
+                                                    <td>@archivo.FechaCreacion.ToShortDateString()</td>
+                                                    <td>
+                                                        <div class="btn-group">
+                                                            <a asp-controller="Archivos" asp-action="Descargar" asp-route-id="@archivo.Id" class="btn btn-sm btn-outline-secondary">
+                                                                <i class="bi bi-download"></i> Descargar
+                                                            </a>
+                                                            <a asp-controller="Archivos" asp-action="Editar" asp-route-id="@archivo.Id" class="btn btn-sm btn-outline-primary">
+                                                                <i class="bi bi-pencil"></i> Editar
+                                                            </a>
+                                                            <form asp-controller="Archivos" asp-action="Eliminar" asp-route-id="@archivo.Id" method="post" style="display:inline;">
+                                                                <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('¿Estás seguro de eliminar este archivo?')">
+                                                                    <i class="bi bi-trash"></i>
+                                                                </button>
+                                                            </form>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        }
+                    </table>
+                </div>
+            </div>
+        }
+
+        @if (!tieneCarpetas && !tieneArchivos)
+        {
+            <div class="col-12 text-center py-5">
+                <i class="bi bi-folder-x text-muted" style="font-size: 3rem;"></i>
+                <p class="text-muted mt-2">Esta carpeta está vacía.</p>
+            </div>
+        }
+        </div>
+</div>
+
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+}

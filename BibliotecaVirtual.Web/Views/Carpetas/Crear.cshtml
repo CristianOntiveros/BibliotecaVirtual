@@ -1,0 +1,20 @@
+@model BibliotecaVirtual.Web.Models.ViewModels.CarpetaViewModel
+
+<div class="container mt-4">
+    <h4>Nueva Subcarpeta</h4>
+    <hr />
+    <div class="row">
+        <div class="col-md-4">
+            <form asp-action="Crear">
+                <input type="hidden" asp-for="CarpetaPadreId" />
+                <div class="mb-3">
+                    <label asp-for="Nombre" class="form-label">Nombre de la Carpeta</label>
+                    <input asp-for="Nombre" class="form-control" placeholder="Ej. Documentos 2024" />
+                    <span asp-validation-for="Nombre" class="text-danger"></span>
+                </div>
+                <button type="submit" class="btn btn-primary">Crear</button>
+                <a asp-action="Index" asp-route-id="@Model.CarpetaPadreId" class="btn btn-secondary">Cancelar</a>
+            </form>
+        </div>
+    </div>
+</div>

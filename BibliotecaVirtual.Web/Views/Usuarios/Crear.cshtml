@@ -1,0 +1,41 @@
+@model BibliotecaVirtual.Web.Models.ViewModels.UsuarioViewModel
+
+<div class="container mt-4">
+    <h4>Registrar Nuevo Usuario</h4>
+    <hr />
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Crear">
+                <div class="mb-3">
+                    <label asp-for="NombreCompleto" class="form-label">Nombre Completo</label>
+                    <input asp-for="NombreCompleto" class="form-control" />
+                    <span asp-validation-for="NombreCompleto" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Correo" class="form-label">Correo Electrónico (Identificador)</label>
+                    <input asp-for="Correo" class="form-control" />
+                    <span asp-validation-for="Correo" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="NombreUsuario" class="form-label">Usuario</label>
+                    <input asp-for="NombreUsuario" class="form-control" />
+                    <span asp-validation-for="NombreUsuario" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="PerfilId" class="form-label">Perfil</label>
+                    <select asp-for="PerfilId" class="form-select" asp-items="Model.Perfiles">
+                        <option value="">-- Seleccione un Perfil --</option>
+                    </select>
+                    <span asp-validation-for="PerfilId" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label">Contraseña</label>
+                    <input asp-for="Password" type="password" class="form-control" placeholder="Mínimo 6 caracteres" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                <button type="submit" class="btn btn-success">Guardar Usuario</button>
+                <a asp-action="Index" class="btn btn-secondary">Volver</a>
+            </form>
+        </div>
+    </div>
+</div>
